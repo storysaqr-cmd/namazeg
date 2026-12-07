@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>صفحة هبوط لخدمة — نموذج طلب وواتساب</title>
+<style>
+:root{--bg:#0b1020;--card:#121a30;--line:#22304f;--txt:#eef2fb;--mut:#9fb0cc;--acc:#4f8cff;--ok:#25d366}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--txt)}
+.wrap{max-width:720px;margin:0 auto;padding:20px 16px 40px}
+.hero{padding:26px 0 18px}
+.badge{display:inline-block;font-size:12px;color:#9fc2ff;background:#152344;border:1px solid #23386a;border-radius:999px;padding:6px 12px}
+h1{font-size:27px;line-height:1.35;margin:14px 0 10px}
+p.lead{color:var(--mut);font-size:15px;line-height:1.8;margin:0 0 18px}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{border:0;border-radius:12px;padding:14px 18px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;text-decoration:none;display:inline-block}
+.primary{background:var(--acc);color:#04122b}
+.wa{background:var(--ok);color:#06240f}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:14px}
+h2{font-size:17px;margin:0 0 12px}
+.feat{display:flex;gap:10px;margin-bottom:12px;font-size:14px;line-height:1.7}
+.dot{width:22px;height:22px;border-radius:50%;background:#1b2c52;color:#8fb6ff;display:grid;place-items:center;font-size:12px;flex:0 0 auto}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 5px}
+input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0e1629;color:var(--txt);font-size:15px;font-family:inherit}
+.row{display:flex;gap:8px}.row>div{flex:1}
+.price{display:flex;align-items:baseline;gap:8px;margin:6px 0 2px}
+.price b{font-size:26px}
+.price span{color:var(--mut);font-size:13px}
+.small{color:var(--mut);font-size:12px;line-height:1.7;margin-top:10px}
+footer{color:var(--mut);font-size:12px;text-align:center;margin-top:22px;line-height:1.8}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <span class="badge">تسليم في ٣ أيام · تعديلان مجانًا</span>
+    <h1>صفحة هبوط جاهزة تبيع خدمتك، وتوصلك طلبات على واتساب</h1>
+    <p class="lead">صفحة واحدة سريعة تعمل على الموبايل، فيها شرح الخدمة والسعر ونموذج طلب يبعت لك بيانات العميل على واتساب مباشرة. بدون اشتراك شهري وبدون إعدادات معقّدة.</p>
+    <div class="cta">
+      <a class="btn primary" href="#order">اطلب الصفحة</a>
+      <a class="btn wa" id="quickWa" href="#">اسأل على واتساب</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>اللي بتستلمه</h2>
+    <div class="feat"><div class="dot">١</div><div>صفحة واحدة بالعربي، مصمّمة للموبايل أولًا، وتفتح بسرعة.</div></div>
+    <div class="feat"><div class="dot">٢</div><div>نموذج طلب (اسم، رقم، تفاصيل) يبعت الرسالة جاهزة على واتساب.</div></div>
+    <div class="feat"><div class="dot">٣</div><div>أزرار اتصال وواتساب، وربط بالحساب أو الصفحة اللي عندك.</div></div>
+    <div class="feat"><div class="dot">٤</div><div>تسليم الملفات كاملة، وتعديلان مجانيان بعد التسليم.</div></div>
+  </div>
+
+  <div class="card">
+    <h2>السعر</h2>
+    <div class="price"><b>1,500 ج.م</b><span>دفعة واحدة · بدون اشتراك</span></div>
+    <div class="small">يشمل كتابة النصوص وترتيب الأقسام. لو محتاج صفحة ثانية (من نحن أو الأعمال) تُحسب بسعر منفصل.</div>
+  </div>
+
+  <div class="card" id="order">
+    <h2>اطلب الآن</h2>
+    <div class="row">
+      <div><label>اسمك</label><input id="n" placeholder="الاسم"></div>
+      <div><label>رقم الموبايل</label><input id="ph" placeholder="01xxxxxxxxx" inputmode="tel"></div>
+    </div>
+    <label>نوع النشاط</label>
+    <select id="t">
+      <option>خدمة</option><option>منتج</option><option>عيادة</option><option>مطعم أو كافيه</option><option>أخرى</option>
+    </select>
+    <label>تفاصيل مختصرة</label>
+    <textarea id="d" rows="3" placeholder="اكتب اللي محتاجه في سطرين"></textarea>
+    <div style="margin-top:12px"><button class="btn primary" id="send" style="width:100%">أرسل الطلب على واتساب</button></div>
+    <div class="small">الزر بيفتح واتساب برسالة فيها بياناتك جاهزة — مفيش بيانات بتتخزن في الصفحة.</div>
+  </div>
+
+  <footer>صفحة نموذجية لعرض خدمة. رقم الواتساب تجريبي في هذه النسخة.</footer>
+</div>
+<script>
+const WA="201000000000";
+const txt=s=>encodeURIComponent(s);
+document.getElementById("quickWa").href="https://wa.me/"+WA+"?text="+txt("السلام عليكم، شفت صفحة الخدمة وعايز أعرف تفاصيل أكثر.");
+document.getElementById("send").onclick=()=>{
+  const n=document.getElementById("n").value.trim();
+  const p=document.getElementById("ph").value.trim();
+  const t=document.getElementById("t").value;
+  const d=document.getElementById("d").value.trim();
+  if(!n||!p){alert("اكتب الاسم ورقم الموبايل.");return;}
+  const msg=["طلب صفحة هبوط","الاسم: "+n,"الموبايل: "+p,"النشاط: "+t,d?"التفاصيل: "+d:""].filter(Boolean).join("\n");
+  window.open("https://wa.me/"+WA+"?text="+txt(msg),"_blank");
+};
+</script>
+</body>
+</html>
